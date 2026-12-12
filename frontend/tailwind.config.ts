@@ -6,10 +6,10 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: "#0B1220",
+        ink: "#191917",
         panel: "#101827",
         line: "#D7DCE5",
-        primary: "#185FA5",
+        primary: "#C03B0C",
         success: "#3B6D11",
         warning: "#854F0B"
       },

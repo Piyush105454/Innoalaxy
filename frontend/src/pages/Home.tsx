@@ -1,148 +1,24 @@
-import { motion } from "framer-motion";
+import { WorkflowLab, Toolkit } from "../components/WorkflowLab";
 import {
   ArrowRight,
-  Zap,
-  Brain,
-  Plug,
-  Wrench,
-  FileText,
-  Users,
-  BarChart3,
-  MessageSquare,
-  Database,
-  TrendingUp,
-  ChevronRight,
-  CheckCircle2,
-  AlertTriangle,
-  BookOpen,
-  Building2,
-  Rocket,
-  Heart,
+  ArrowUpRight,
   Code2,
   GraduationCap,
   Activity,
-  ExternalLink,
-  PlayCircle,
   Video,
-  Search,
+  SlidersHorizontal,
+  ScanSearch,
+  Workflow,
+  Rocket,
+  Check,
 } from "lucide-react";
-import { Navbar } from "../components/layout/Navbar";
-
-/* ─── animation helpers ─── */
-const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 24 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true },
-  transition: { duration: 0.5, delay },
-});
-
-/* ─── data ─── */
-const painPoints = [
-  { icon: FileText, title: "Endless Excel Sheets", desc: "Manual data management eating hours daily" },
-  { icon: BarChart3, title: "Repetitive Reporting", desc: "Same reports built from scratch every week" },
-  { icon: Zap, title: "Inefficient Workflows", desc: "Disconnected tools causing bottlenecks" },
-  { icon: AlertTriangle, title: "Human Errors", desc: "Costly mistakes from manual processes" },
-  { icon: Database, title: "Data Chaos", desc: "Scattered data across dozens of platforms" },
-];
-
-const solutions = [
-  {
-    icon: Zap,
-    title: "Workflow Automation",
-    desc: "Automate repetitive tasks end-to-end. From data entry to complex multi-step processes.",
-  },
-  {
-    icon: Brain,
-    title: "AI-Powered Optimization",
-    desc: "Leverage machine learning to identify bottlenecks and continuously improve operations.",
-  },
-  {
-    icon: Plug,
-    title: "AI System Integration",
-    desc: "Connect your existing tools with intelligent automation. CRMs, ERPs, databases — all in harmony.",
-  },
-  {
-    icon: Wrench,
-    title: "Custom Business Tools",
-    desc: "Bespoke automation solutions built for your unique workflows.",
-  },
-];
-
-const services = [
-  { icon: Brain, name: "AI Workflow Audit", detail: "Free tool — AI finds your automation gaps" },
-  { icon: Wrench, name: "Custom AI Agent Build", detail: "We build the agent for you, end to end" },
-  { icon: MessageSquare, name: "WhatsApp Automation", detail: "Leads, follow-ups, reports — all on WhatsApp" },
-  { icon: FileText, name: "Document Automation", detail: "Invoice, contract, PDF extraction agents" },
-  { icon: Database, name: "CRM & Data Sync", detail: "Auto-sync leads from IndiaMART, Justdial, forms" },
-  { icon: BarChart3, name: "AI Reporting Agent", detail: "Weekly business reports generated automatically" },
-];
-
-const industries = [
-  { icon: BookOpen, title: "Educational Institutions", desc: "Automate admissions, grading, and student management" },
-  { icon: Building2, title: "Small Businesses", desc: "Streamline operations without enterprise budgets" },
-  { icon: Rocket, title: "Startups", desc: "Scale fast with automation-first infrastructure" },
-  { icon: Users, title: "HR & Operations Teams", desc: "Eliminate manual HR workflows and data entry" },
-  { icon: Heart, title: "NGOs", desc: "Maximize impact with efficient resource management" },
-];
-
-const steps = [
-  {
-    number: "01",
-    label: "Find",
-    title: "Find",
-    desc: "Describe your process. Our AI audits your workflow and identifies every repetitive task wasting your team's time. Free. Takes 5 minutes.",
-    color: "from-blue-500 to-blue-600",
-  },
-  {
-    number: "02",
-    label: "Build",
-    title: "Build",
-    desc: "We build a custom AI agent for your exact problem using Gemini + Google ADK. No generic tools. Built for your business, your data, your workflow.",
-    color: "from-violet-500 to-violet-600",
-  },
-  {
-    number: "03",
-    label: "Automate",
-    title: "Automate",
-    desc: "Your agent runs 24/7. Leads get followed up. Reports get generated. Data gets entered. Your team focuses on work that actually matters.",
-    color: "from-emerald-500 to-emerald-600",
-  },
-];
-
-/* ─── mock workflow pipeline (hero right panel) ─── */
-const pipelineSteps = [
-  { label: "On Form Submit", color: "bg-emerald-500", done: true },
-  { label: "AI Agent", color: "bg-primary", done: true },
-  { label: "Is Manager?", color: "bg-amber-500", done: false },
-  { label: "Slack: Invite", color: "bg-slate-300", done: false },
-  { label: "Update Profile", color: "bg-slate-300", done: false },
-];
-
-/* ─── mock errors table (section 2 right panel) ─── */
-const errorRows = [
-  { file: "report_03.xlsx", error: "Duplicate entry row 182", type: "warn" },
-  { file: "invoice_2881.csv", error: "Missing field amount", type: "warn" },
-  { file: "contacts_v12.xlsx", error: "Format mismatch col 0", type: "warn" },
-  { file: "payroll_aug.xlsx", error: "Calc error col F23", type: "error" },
-];
-
-/* ─── mock lead pipeline (section 3 left panel) ─── */
-const leadPipeline = [
-  { label: "trigger: New Lead", icon: "⚡", done: true },
-  { label: "AI: Qualify Lead", icon: "🤖", done: true },
-  { label: "CRM: Create Contact", icon: "📋", active: true },
-  { label: "Email: Send Welcome", icon: "📧", done: false },
-  { label: "Slack: Notify Team", icon: "💬", done: false },
-];
-
-/* ─── past work / ai products ─── */
+import { Brand, Navbar } from "../components/layout/Navbar";
+import { AutomationGraphic, tools } from "../components/AutomationGraphic";
 const pastWork = [
   {
     icon: Code2,
     title: "Resurrect AI Agent",
     desc: "Autonomous AI agent integrated into dev teams. It monitors git pushes and summarizes daily code updates so every member knows exactly what was built and changed.",
-    stats: "Automated Git Summaries & Standups",
-    color: "text-blue-600 bg-blue-50 border-blue-200",
     link: "https://resurrect-code.vercel.app/",
     video: "https://youtu.be/0xny8WORHz4?si=5HwB-PNbRMMNG-LU",
   },
@@ -150,636 +26,152 @@ const pastWork = [
     icon: GraduationCap,
     title: "School AI Platform",
     desc: "AI-powered facial recognition attendance. Provides personalized feedback, attendance scores, and data-driven guidance to help students grow and improve.",
-    stats: "Facial Attendance & Growth Reports",
-    color: "text-violet-600 bg-violet-50 border-violet-200",
     link: "https://school-management-six-iota.vercel.app",
   },
   {
     icon: Activity,
     title: "Medicine Shop AI",
     desc: "Intelligent medical stock management. Predicts stock expiry, analyzes monthly profit/loss, and guides owners on exactly what inventory needs restocking.",
-    stats: "Expiry Alerts & Restock Predictions",
-    color: "text-emerald-600 bg-emerald-50 border-emerald-200",
     link: "https://pharmacy-pro-rho.vercel.app/",
   },
   {
     icon: Video,
     title: "ScoutEdge AI",
     desc: "Sports player video analysis AI. Built for a startup to analyze player form and technique directly from video, providing personalized sports guidance and coaching.",
-    stats: "Automated Video Form Analysis",
-    color: "text-orange-600 bg-orange-50 border-orange-200",
     link: "https://scoutedge.vercel.app/",
   },
 ];
 
-/* ─────────────────────── Component ─────────────────────── */
+const steps = [
+  {
+    icon: ScanSearch,
+    title: "Describe your process",
+    desc: "Tell us what your team does each week and which tools they use. The free AI audit identifies repetitive steps.",
+  },
+  {
+    icon: Workflow,
+    title: "Pick a starting point",
+    desc: "Review the proposed workflow and estimated time savings. Choose one task to pilot with our team.",
+  },
+  {
+    icon: Rocket,
+    title: "Test and launch",
+    desc: "We build the integration and test it with your team. Compare time spent and errors against your original process.",
+  },
+];
+function AuditLink() {
+  return (
+    <a href="/audit" className="cta orange">
+      Get a free audit <ArrowRight size={19} />
+    </a>
+  );
+}
+
 export function Home() {
   return (
-    <main className="min-h-screen bg-[#F4F6F9] text-ink font-sans">
+    <div className="landing">
       <Navbar />
-
-      {/* ── SECTION 1 — Hero ── */}
-      <section className="relative pt-32 pb-24 bg-gradient-to-b from-[#F8FAFC] to-[#F1F5F9] overflow-hidden">
-        {/* Ambient background glows */}
-        <div className="absolute top-0 right-0 w-[550px] h-[550px] rounded-full bg-blue-500/5 blur-[100px] -z-10 pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-[450px] h-[450px] rounded-full bg-violet-500/5 blur-[90px] -z-10 pointer-events-none" />
-
-        <div className="mx-auto max-w-7xl px-6 grid lg:grid-cols-[1.05fr_0.95fr] gap-12 lg:gap-16 items-center">
-          {/* Left copy */}
-          <motion.div {...fadeUp(0)}>
-            <h1 className="font-['DM_Sans'] text-4xl md:text-5xl lg:text-5xl font-bold leading-tight text-ink mb-5">
-              We Analyze Your Business. Then Build <span className="text-primary bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">AI That Optimizes It.</span>
-            </h1>
-            <p className="text-base md:text-lg text-slate-700 leading-relaxed max-w-xl mb-8">
-              From WhatsApp follow-ups to document processing and operations, we build AI systems that reduce manual work and help businesses scale smarter.
-            </p>
-            
-            {/* 3 Solution Cards */}
-            <div className="grid sm:grid-cols-3 gap-3 mb-8">
-              {/* Card 1 */}
-              <div className="rounded-xl border border-blue-100 bg-white shadow-sm p-4 hover:shadow-md transition-all">
-                <Search size={18} className="text-primary mb-2" />
-                <h3 className="font-bold text-[13px] text-ink mb-1 leading-tight">1. Workflow Analysis</h3>
-                <p className="text-[11px] font-semibold text-slate-500 mb-2 leading-tight">We find where your business loses time</p>
-                <ul className="space-y-1 text-[11px] text-slate-600">
-                  <li>• Manual operations</li>
-                  <li>• Repetitive workflows</li>
-                  <li>• Team inefficiencies</li>
-                </ul>
+      <main>
+        <section className="hero">
+          <div className="wrap">
+            <div className="pitch">
+              <div className="eyebrow">
+                <span /> AI automation for Indian SMEs
               </div>
-              {/* Card 2 */}
-              <div className="rounded-xl border border-violet-100 bg-white shadow-sm p-4 hover:shadow-md transition-all">
-                <Brain size={18} className="text-violet-600 mb-2" />
-                <h3 className="font-bold text-[13px] text-ink mb-1 leading-tight">2. Custom AI Agents</h3>
-                <p className="text-[11px] font-semibold text-slate-500 mb-2 leading-tight">AI agents built for your business</p>
-                <ul className="space-y-1 text-[11px] text-slate-600">
-                  <li>• Lead follow-ups</li>
-                  <li>• Document extraction</li>
-                  <li>• Comm automation</li>
-                  <li>• Workflow orchestration</li>
-                </ul>
+              <h1>
+                Automate the
+                <br />
+                <em>busywork.</em>
+              </h1>
+              <p>
+                Find out which tasks to automate first. Get a free AI workflow
+                audit with estimated hours saved and a step-by-step plan for
+                your business.
+              </p>
+              <div className="buttons">
+                <AuditLink />
+                <a href="#solutions" className="cta secondary">
+                  <SlidersHorizontal size={19} />
+                  Try an example
+                </a>
               </div>
-              {/* Card 3 */}
-              <div className="rounded-xl border border-emerald-100 bg-white shadow-sm p-4 hover:shadow-md transition-all">
-                <Code2 size={18} className="text-emerald-600 mb-2" />
-                <h3 className="font-bold text-[13px] text-ink mb-1 leading-tight">3. AI-Powered Software</h3>
-                <p className="text-[11px] font-semibold text-slate-500 mb-2 leading-tight">Custom systems integrated with your tools</p>
-                <ul className="space-y-1 text-[11px] text-slate-600">
-                  <li>• CRM integrations</li>
-                  <li>• WhatsApp automation</li>
-                  <li>• Internal dashboards</li>
-                  <li>• API & workflow sync</li>
-                </ul>
-              </div>
+              <small>
+                <Check size={15} /> About 5 minutes <b>·</b> No credit card
+                needed
+              </small>
             </div>
-
-            <div className="flex flex-wrap gap-3">
-              <a
-                href="/audit"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-primary text-white text-sm font-semibold hover:bg-blue-700 transition-all shadow-md shadow-blue-200"
-              >
-                Get Free Workflow Audit <ArrowRight size={16} />
-              </a>
-              <a
-                href="#solutions"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-gray-200 bg-white text-sm font-semibold text-ink hover:border-gray-300 transition-all"
-              >
-                View Solutions
-              </a>
-            </div>
-            
-          </motion.div>
-
-          {/* Right — Interactive Before vs After Workspace */}
-          <motion.div {...fadeUp(0.15)} className="relative flex-col items-center justify-center space-y-4 hidden lg:flex">
-            
-            {/* ⚠️ BEFORE: Manual Process Card */}
-            <div className="w-full max-w-sm rounded-2xl border border-red-100 bg-white/80 backdrop-blur-sm shadow-lg p-6 hover:-translate-y-1 transition-transform duration-300">
-              <div className="flex items-center justify-between mb-4 border-b border-red-50 pb-3">
-                <h3 className="font-['DM_Sans'] text-lg font-bold text-red-600 flex items-center gap-2">
-                  <AlertTriangle size={18} /> Before
-                </h3>
-                <span className="text-[10px] font-bold tracking-wider uppercase text-red-400 bg-red-50 px-2 py-1 rounded-full">Manual Chaos</span>
-              </div>
-              <ul className="space-y-3">
-                <li className="flex items-center gap-3 text-sm text-slate-600 font-medium">
-                  <div className="w-6 h-6 rounded-full bg-red-100 text-red-600 flex items-center justify-center shrink-0">❌</div>
-                  Manual spreadsheet
-                </li>
-                <li className="flex items-center gap-3 text-sm text-slate-600 font-medium">
-                  <div className="w-6 h-6 rounded-full bg-red-100 text-red-600 flex items-center justify-center shrink-0">❌</div>
-                  Delayed follow-ups
-                </li>
-                <li className="flex items-center gap-3 text-sm text-slate-600 font-medium">
-                  <div className="w-6 h-6 rounded-full bg-red-100 text-red-600 flex items-center justify-center shrink-0">❌</div>
-                  Missed leads
-                </li>
-              </ul>
-            </div>
-
-            {/* Down Arrow separator */}
-            <div className="w-10 h-10 rounded-full bg-white shadow-md border border-slate-100 flex items-center justify-center text-slate-400">
-              ↓
-            </div>
-
-            {/* ✨ AFTER: Automated State Card */}
-            <div className="w-full max-w-sm rounded-2xl border-2 border-emerald-400 bg-emerald-500 text-white shadow-xl shadow-emerald-200/50 p-6 hover:-translate-y-1 transition-transform duration-300 relative overflow-hidden">
-              <div className="absolute -top-4 -right-4 w-24 h-24 bg-white opacity-10 rounded-full blur-xl" />
-              <div className="flex items-center justify-between mb-4 border-b border-emerald-400/50 pb-3 relative z-10">
-                <h3 className="font-['DM_Sans'] text-lg font-bold flex items-center gap-2">
-                  <Rocket size={18} className="text-emerald-100" /> After
-                </h3>
-                <span className="text-[10px] font-bold tracking-wider uppercase text-emerald-800 bg-emerald-300/80 px-2 py-1 rounded-full">Automated Scale</span>
-              </div>
-              <ul className="space-y-3 relative z-10">
-                <li className="flex items-center gap-3 text-sm font-semibold">
-                  <div className="w-6 h-6 rounded-full bg-white text-emerald-600 flex items-center justify-center shrink-0">✅</div>
-                  AI Agent Active
-                </li>
-                <li className="flex items-center gap-3 text-sm font-semibold">
-                  <div className="w-6 h-6 rounded-full bg-white text-emerald-600 flex items-center justify-center shrink-0">✅</div>
-                  Auto Follow-ups
-                </li>
-                <li className="flex items-center gap-3 text-sm font-semibold">
-                  <div className="w-6 h-6 rounded-full bg-white text-emerald-600 flex items-center justify-center shrink-0">✅</div>
-                  Synced Workflows
-                </li>
-              </ul>
-            </div>
-
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ── SECTION 2 — Pain Points ── */}
-      <section className="py-20 bg-white" id="pain">
-        <div className="mx-auto max-w-7xl px-6 grid lg:grid-cols-[1fr_380px] gap-12 items-start">
-          {/* Left */}
-          <div>
-            <motion.div {...fadeUp(0)}>
-              <h2 className="font-['DM_Sans'] text-4xl md:text-5xl font-bold text-ink mb-3">
-                Still Running Your Business on{" "}
-                <span className="text-primary">Manual Processes?</span>
-              </h2>
-              <p className="text-slate-500 mb-10">These inefficiencies are costing you time, money, and growth.</p>
-            </motion.div>
-            <div className="grid sm:grid-cols-3 gap-4 mb-4">
-              {painPoints.slice(0, 3).map((p, i) => (
-                <motion.div key={p.title} {...fadeUp(i * 0.08)}
-                  className="rounded-xl border border-gray-200 bg-[#F4F6F9] p-5 hover:shadow-md transition-all"
-                >
-                  <p.icon className="text-primary mb-3" size={22} />
-                  <h3 className="font-semibold text-sm text-ink mb-1">{p.title}</h3>
-                  <p className="text-xs text-slate-500 leading-relaxed">{p.desc}</p>
-                </motion.div>
-              ))}
-            </div>
-            <div className="grid sm:grid-cols-2 gap-4">
-              {painPoints.slice(3).map((p, i) => (
-                <motion.div key={p.title} {...fadeUp(0.24 + i * 0.08)}
-                  className="rounded-xl border border-gray-200 bg-[#F4F6F9] p-5 hover:shadow-md transition-all"
-                >
-                  <p.icon className="text-primary mb-3" size={22} />
-                  <h3 className="font-semibold text-sm text-ink mb-1">{p.title}</h3>
-                  <p className="text-xs text-slate-500 leading-relaxed">{p.desc}</p>
-                </motion.div>
-              ))}
+            <div className="visual">
+              <AutomationGraphic />
             </div>
           </div>
-
-          {/* Right — error log mock */}
-          <motion.div {...fadeUp(0.2)} className="hidden lg:block sticky top-28">
-            <div className="rounded-xl border border-gray-200 bg-white shadow-lg p-4">
-              <div className="flex items-center gap-2 mb-3">
-                <div className="flex gap-1">
-                  <div className="w-2.5 h-2.5 rounded-full bg-red-400" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-yellow-400" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-green-400" />
-                </div>
-                <span className="text-xs text-slate-500 font-mono">manual_process.log</span>
+        </section>
+        <div className="integrations">
+          <div className="wrap">
+            <p>
+              Tools we can
+              <br /> connect
+            </p>
+            {tools.map((name) => (
+              <div key={name}>
+                <img src={`/tools/${name}.svg`} width="28" height="28" alt="" />
+                {name === "Sheets" ? "Google Sheets" : name}
               </div>
-              <div className="space-y-2">
-                {errorRows.map((r) => (
-                  <div key={r.file} className="flex items-start justify-between text-xs border-b border-gray-50 pb-2">
-                    <div className="flex items-center gap-1.5 text-slate-500">
-                      <FileText size={12} />
-                      <span>{r.file}</span>
-                    </div>
-                    <span className={r.type === "error" ? "text-red-500" : "text-amber-600"}>
-                      {r.error}
-                    </span>
-                  </div>
-                ))}
-              </div>
-              <div className="mt-3 flex items-center justify-between">
-                <span className="text-[11px] text-red-500 font-semibold flex items-center gap-1">
-                  <AlertTriangle size={11} /> 4 errors found
-                </span>
-                <span className="text-[11px] text-slate-400">⏱ 3.2hrs wasted</span>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ── SECTION 3 — Solutions ── */}
-      <section className="py-20 bg-[#F4F6F9]" id="solutions">
-        <div className="mx-auto max-w-7xl px-6 grid lg:grid-cols-[380px_1fr] gap-12 items-start">
-          {/* Left — lead pipeline mock */}
-          <motion.div {...fadeUp(0)} className="hidden lg:block sticky top-28">
-            <div className="rounded-xl border border-gray-200 bg-white shadow-lg p-4">
-              <div className="flex items-center justify-between mb-3">
-                <div className="flex items-center gap-2">
-                  <div className="flex gap-1">
-                    <div className="w-2.5 h-2.5 rounded-full bg-red-400" />
-                    <div className="w-2.5 h-2.5 rounded-full bg-yellow-400" />
-                    <div className="w-2.5 h-2.5 rounded-full bg-green-400" />
-                  </div>
-                  <span className="text-xs text-slate-500 font-mono">lead_pipeline.flow</span>
-                </div>
-                <span className="text-xs text-green-600 font-semibold">▶ Running</span>
-              </div>
-              <div className="space-y-2">
-                {leadPipeline.map((s) => (
-                  <div
-                    key={s.label}
-                    className={`flex items-center justify-between rounded-lg px-3 py-2 text-xs font-medium border ${
-                      s.active
-                        ? "bg-blue-50 border-blue-200 text-primary"
-                        : s.done
-                        ? "bg-gray-50 border-gray-100 text-slate-500"
-                        : "bg-white border-gray-100 text-slate-400"
-                    }`}
-                  >
-                    <span className="flex items-center gap-2">
-                      <span>{s.icon}</span> {s.label}
-                    </span>
-                    {s.done && <CheckCircle2 size={12} className="text-green-500" />}
-                    {s.active && <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Right */}
-          <div>
-            <motion.div {...fadeUp(0)}>
-              <h2 className="font-['DM_Sans'] text-4xl md:text-5xl font-bold text-ink mb-2">
-                Intelligent Automation.{" "}
-                <span className="text-primary">Real Business Impact.</span>
-              </h2>
-              <p className="text-slate-500 mb-10">End-to-end solutions designed around your operations.</p>
-            </motion.div>
-            <div className="grid sm:grid-cols-2 gap-5">
-              {solutions.map((s, i) => (
-                <motion.div key={s.title} {...fadeUp(i * 0.1)}
-                  className="rounded-xl border border-gray-200 bg-white p-6 hover:shadow-md hover:-translate-y-0.5 transition-all group"
-                >
-                  <div className="w-10 h-10 rounded-lg bg-primary flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                    <s.icon size={20} className="text-white" />
-                  </div>
-                  <h3 className="font-['DM_Sans'] font-bold text-ink mb-2">{s.title}</h3>
-                  <p className="text-sm text-slate-500 leading-relaxed">{s.desc}</p>
-                </motion.div>
-              ))}
-            </div>
-
-            {/* Services table */}
-            <motion.div {...fadeUp(0.3)} className="mt-10">
-              <h3 className="font-['DM_Sans'] text-2xl font-bold text-ink mb-5">Services We Offer</h3>
-              <div className="rounded-xl border border-gray-200 bg-white overflow-hidden">
-                {services.map((svc, i) => (
-                  <div
-                    key={svc.name}
-                    className={`flex items-center gap-4 px-5 py-4 ${
-                      i < services.length - 1 ? "border-b border-gray-100" : ""
-                    } hover:bg-slate-50 transition-colors group cursor-default`}
-                  >
-                    <div className="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center shrink-0">
-                      <svc.icon size={16} className="text-primary" />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="text-sm font-semibold text-ink">{svc.name}</p>
-                      <p className="text-xs text-slate-500 mt-0.5">{svc.detail}</p>
-                    </div>
-                    <ChevronRight size={14} className="text-slate-300 group-hover:text-primary transition-colors shrink-0" />
-                  </div>
-                ))}
-              </div>
-            </motion.div>
+            ))}
           </div>
         </div>
-      </section>
-
-      {/* ── SECTION 3.5 — Past AI Platforms ── */}
-      <section className="py-20 bg-white" id="past-work">
-        <div className="mx-auto max-w-7xl px-6">
-          <motion.div {...fadeUp(0)} className="text-center mb-16">
-            <h2 className="font-['DM_Sans'] text-4xl md:text-5xl font-bold text-ink mb-4">
-              Our Past <span className="text-primary">AI Products</span>
-            </h2>
-            <p className="text-slate-500 max-w-2xl mx-auto text-lg">
-              We don't just audit. We build real, integrated AI solutions that solve complex, industry-specific challenges.
-            </p>
-          </motion.div>
-
-          <div className="grid md:grid-cols-2 gap-8">
-            {pastWork.map((work, i) => (
-              <motion.div
-                key={work.title}
-                {...fadeUp(0.1 + i * 0.1)}
-                className="group relative flex flex-col rounded-2xl border border-gray-200 bg-white p-8 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
-              >
-                <div className={`absolute top-0 left-0 right-0 h-1.5 rounded-t-2xl ${work.color.split(" ")[1]}`} />
-                <div className={`w-14 h-14 rounded-xl flex items-center justify-center mb-6 ${work.color}`}>
-                  <work.icon size={28} />
-                </div>
-                
-                <h3 className="font-['DM_Sans'] text-2xl font-bold text-ink mb-3">{work.title}</h3>
-                <p className="text-slate-600 leading-relaxed mb-6 flex-1">
-                  {work.desc}
-                </p>
-                
-                <div className="mb-8 p-4 rounded-lg bg-[#F4F6F9] border border-gray-100 flex items-start gap-3">
-                  <TrendingUp className="text-primary shrink-0 mt-0.5" size={18} />
-                  <div>
-                    <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Achievement</p>
-                    <p className="text-sm font-bold text-ink">{work.stats}</p>
-                  </div>
-                </div>
-
-                <div className="flex gap-2 w-full">
-                  <a
-                    href={work.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-gray-200 font-semibold text-ink hover:border-primary hover:text-primary hover:bg-blue-50 transition-all text-sm"
-                  >
-                    View Platform <ExternalLink size={16} />
+        <WorkflowLab />
+        <section id="how" className="block-section">
+          <div className="wrap">
+            <div className="eyebrow">How it works</div>
+            <h2>From audit to automation</h2>
+            <div className="cards">
+              {steps.map(({ icon: Icon, title, desc }, i) => (
+                <article key={title}>
+                  <Icon />
+                  <span>0{i + 1}</span>
+                  <h3>{title}</h3>
+                  <p>{desc}</p>
+                </article>
+              ))}
+            </div>
+            <AuditLink />
+          </div>
+        </section>
+        <Toolkit />
+        <section id="past-work" className="wrap block-section">
+          <div className="eyebrow">Our work</div>
+          <h2>Built by Innoalaxy</h2>
+          <div className="cards">
+            {pastWork.map(({ icon: Icon, title, desc, link, video }) => (
+              <article key={title}>
+                <Icon />
+                <h3>{title}</h3>
+                <p>{desc}</p>
+                <a href={link} target="_blank" rel="noreferrer">
+                  View project <ArrowUpRight size={17} />
+                </a>
+                {video && (
+                  <a href={video}>
+                    Watch demo <SlidersHorizontal size={17} />
                   </a>
-                  {work.video && (
-                    <a
-                      href={work.video}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-gray-200 font-semibold text-red-600 hover:border-red-600 hover:bg-red-50 transition-all text-sm shrink-0"
-                      title="Watch Demo Video"
-                    >
-                      <PlayCircle size={18} />
-                    </a>
-                  )}
-                </div>
-              </motion.div>
+                )}
+              </article>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* ── SECTION 4 — Industries ── */}
-      <section className="py-20 bg-white" id="industries">
-        <div className="mx-auto max-w-7xl px-6">
-          <motion.div {...fadeUp(0)} className="text-center mb-12">
-            <h2 className="font-['DM_Sans'] text-4xl md:text-5xl font-bold text-ink mb-3">
-              Built for <span className="text-primary">Every Industry</span>
-            </h2>
-            <p className="text-slate-500">Tailored automation solutions for diverse sectors.</p>
-          </motion.div>
-          <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-            {industries.map((ind, i) => (
-              <motion.div key={ind.title} {...fadeUp(i * 0.08)}
-                className="rounded-xl border border-gray-200 bg-[#F4F6F9] p-6 text-center hover:shadow-md hover:-translate-y-1 transition-all group"
-              >
-                <div className="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center mx-auto mb-4 group-hover:bg-primary transition-colors">
-                  <ind.icon size={20} className="text-primary group-hover:text-white transition-colors" />
-                </div>
-                <h3 className="font-semibold text-sm text-ink mb-2 leading-tight">{ind.title}</h3>
-                <p className="text-xs text-slate-500 leading-relaxed">{ind.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-
-          {/* Who it's for — target personas */}
-          <motion.div {...fadeUp(0.3)} className="mt-12 rounded-2xl bg-[#F4F6F9] border border-gray-200 p-8">
-            <h3 className="font-['DM_Sans'] text-xl font-bold text-ink mb-5">Who It's For</h3>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              {[
-                "B2B sales teams spending hours on manual follow-ups",
-                "Manufacturing businesses doing manual data entry",
-                "HR teams processing CVs and onboarding manually",
-                "Finance teams entering invoices by hand",
-                "Any Indian SME with repetitive work killing team productivity",
-              ].map((item) => (
-                <div key={item} className="flex items-start gap-2.5">
-                  <CheckCircle2 size={16} className="text-primary mt-0.5 shrink-0" />
-                  <span className="text-sm text-slate-600">{item}</span>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ── SECTION 5 — How It Works ── */}
-      <section className="py-20 bg-[#F4F6F9]" id="how">
-        <div className="mx-auto max-w-7xl px-6">
-          <motion.div {...fadeUp(0)} className="text-center mb-14">
-            <h2 className="font-['DM_Sans'] text-4xl md:text-5xl font-bold text-ink mb-3">
-              How <span className="text-primary">Innoalaxy</span> Works
-            </h2>
-            <p className="text-slate-500 max-w-xl mx-auto">
-              Every business in India should run on intelligent automation — not manual effort.
-            </p>
-          </motion.div>
-          <div className="grid md:grid-cols-3 gap-6">
-            {steps.map((s, i) => (
-              <motion.div key={s.number} {...fadeUp(i * 0.12)}
-                className="relative rounded-2xl border border-gray-200 bg-white p-8 hover:shadow-lg transition-all overflow-hidden group"
-              >
-                <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${s.color}`} />
-                <span className={`text-5xl font-['DM_Sans'] font-black bg-gradient-to-br ${s.color} bg-clip-text text-transparent mb-6 block`}>
-                  {s.number}
-                </span>
-                <h3 className="font-['DM_Sans'] text-2xl font-bold text-ink mb-3">{s.title}</h3>
-                <p className="text-slate-500 text-sm leading-relaxed">{s.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── SECTION 6 — Pricing / Custom Build ── */}
-      <section className="py-20 bg-white" id="pricing">
-        <div className="mx-auto max-w-7xl px-6">
-          <motion.div {...fadeUp(0)} className="text-center mb-12">
-            <h2 className="font-['DM_Sans'] text-4xl font-bold text-ink mb-3">
-              Custom AI <span className="text-primary">Platform Development</span>
-            </h2>
-            <p className="text-slate-500">Charges are based on your AI-powered platform needs and what level of AI agent platform you require.</p>
-          </motion.div>
-          <div className="max-w-3xl mx-auto rounded-2xl border border-primary bg-primary text-white shadow-xl shadow-blue-200 p-8 text-center relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-[300px] h-[300px] rounded-full bg-white/5 blur-[50px] pointer-events-none" />
-            <h3 className="font-['DM_Sans'] text-3xl font-black mb-4">Let's Build Your Custom Agent</h3>
-            <p className="text-blue-100 mb-8 max-w-xl mx-auto leading-relaxed">
-              Direct in touch for our team to build your custom AI agent or software. Whether it's an end-to-end integration or a simple automation, we tailor the solution and pricing to your exact business workflow.
-            </p>
-            
-            <div className="flex flex-wrap justify-center gap-3 mb-8">
-              {["Google ADK", "MySQL", "MongoDB", "Python"].map((tech) => (
-                <span key={tech} className="px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-sm font-semibold tracking-wide">
-                  {tech}
-                </span>
-              ))}
-            </div>
-
-            <div className="inline-block bg-white text-ink rounded-xl p-5 mb-4 w-full sm:w-auto shadow-sm">
-              <p className="text-sm text-slate-500 font-semibold uppercase tracking-wider mb-1">Email Us Directly</p>
-              <a href="mailto:piyush.tamoli@innoalaxy.in" className="font-['DM_Sans'] text-xl font-bold text-primary hover:underline">
-                piyush.tamoli@innoalaxy.in
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── SECTION 7 — Contact / CTA Form ── */}
-      <section className="py-20 bg-[#F4F6F9]" id="contact">
-        <div className="mx-auto max-w-3xl px-6">
-          <motion.div {...fadeUp(0)} className="text-center mb-10">
-            <h2 className="font-['DM_Sans'] text-4xl font-bold text-ink mb-3">
-              Ready to Optimize{" "}
-              <span className="text-primary">Your Workflow?</span>
-            </h2>
-            <p className="text-slate-500">Fill in the details below and we'll get back to you with a free workflow audit.</p>
-          </motion.div>
-
-          <motion.div {...fadeUp(0.1)} className="rounded-2xl border border-gray-200 bg-white shadow-sm p-8">
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                window.location.href = "/audit";
-              }}
-              className="space-y-4"
-            >
-              <div className="grid sm:grid-cols-2 gap-4">
-                <div>
-                  <input
-                    type="text"
-                    required
-                    placeholder="Full Name *"
-                    className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm text-ink placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-blue-100 transition-all"
-                  />
-                </div>
-                <div>
-                  <input
-                    type="email"
-                    required
-                    placeholder="Email Address *"
-                    className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm text-ink placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-blue-100 transition-all"
-                  />
-                </div>
-              </div>
-              <div className="grid sm:grid-cols-2 gap-4">
-                <input
-                  type="tel"
-                  placeholder="Phone Number"
-                  className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm text-ink placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-blue-100 transition-all"
-                />
-                <input
-                  type="text"
-                  placeholder="Company Name"
-                  className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm text-ink placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-blue-100 transition-all"
-                />
-              </div>
-              <select
-                required
-                defaultValue=""
-                className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-blue-100 transition-all"
-              >
-                <option value="" disabled>Select Service Type *</option>
-                <option value="audit">AI Workflow Audit</option>
-                <option value="agent">Custom AI Agent Build</option>
-                <option value="whatsapp">WhatsApp Automation</option>
-                <option value="document">Document Automation</option>
-                <option value="crm">CRM & Data Sync</option>
-                <option value="reporting">AI Reporting Agent</option>
-              </select>
-              <select
-                required
-                defaultValue=""
-                className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-blue-100 transition-all"
-              >
-                <option value="" disabled>What Type of Automation Do You Need? *</option>
-                <option value="sales">Sales & Lead Follow-up</option>
-                <option value="data">Data Entry & Sync</option>
-                <option value="reporting">Reporting & Analytics</option>
-                <option value="hr">HR & Onboarding</option>
-                <option value="finance">Finance & Invoicing</option>
-                <option value="communication">Communication & WhatsApp</option>
-              </select>
-              <input
-                type="url"
-                placeholder="AI Website Integration (Optional)"
-                className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm text-ink placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-blue-100 transition-all"
-              />
-              <textarea
-                rows={3}
-                placeholder="Tell us more about your needs (optional)"
-                className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm text-ink placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-blue-100 transition-all resize-none"
-              />
-              <button
-                type="submit"
-                className="w-full rounded-lg bg-primary px-6 py-3.5 text-white text-sm font-semibold hover:bg-blue-700 transition-all shadow-md shadow-blue-200 flex items-center justify-center gap-2"
-              >
-                Submit &amp; Get Free Audit <ArrowRight size={16} />
-              </button>
-            </form>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ── FOOTER ── */}
-      <footer className="bg-ink text-white py-12">
-        <div className="mx-auto max-w-7xl px-6 grid md:grid-cols-4 gap-8">
+        </section>
+      </main>
+      <footer id="contact">
+        <div className="wrap">
+          <h2>What’s slowing your team down?</h2>
+          <AuditLink />
           <div>
-            <div className="flex items-center gap-2 mb-3">
-              <div className="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center">
-                <div className="w-2.5 h-2.5 rounded-full bg-white" />
-              </div>
-              <span className="font-['DM_Sans'] font-bold text-lg">Innoalaxy</span>
-            </div>
-            <p className="text-sm text-slate-400 leading-relaxed">
-              Every business in India should run on intelligent automation — not manual effort.
-            </p>
-          </div>
-          <div>
-            <p className="font-semibold text-sm mb-3">Platform</p>
-            <div className="space-y-2">
-              {["AI Workflow Audit", "Custom AI Agents", "WhatsApp Automation", "Reporting Agents"].map((l) => (
-                <a key={l} href="/audit" className="block text-sm text-slate-400 hover:text-white transition-colors">{l}</a>
-              ))}
-            </div>
-          </div>
-          <div>
-            <p className="font-semibold text-sm mb-3">Company</p>
-            <div className="space-y-2">
-              {["About", "Blog", "Privacy Policy", "Terms"].map((l) => (
-                <a key={l} href="#" className="block text-sm text-slate-400 hover:text-white transition-colors">{l}</a>
-              ))}
-            </div>
-          </div>
-          <div>
-            <p className="font-semibold text-sm mb-3">Get Started</p>
-            <a href="/audit" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-white text-sm font-semibold hover:bg-blue-700 transition-all">
-              Free Audit <ArrowRight size={14} />
+            <Brand />
+            <a href="mailto:piyush.tamoli@innoalaxy.in">
+              piyush.tamoli@innoalaxy.in
             </a>
-            <p className="text-xs text-slate-500 mt-4">Made with ❤️ for Indian SMEs</p>
           </div>
-        </div>
-        <div className="mx-auto max-w-7xl px-6 mt-8 pt-8 border-t border-white/10 text-center text-xs text-slate-500">
-          © 2025 Innoalaxy. All rights reserved.
         </div>
       </footer>
-    </main>
+    </div>
   );
 }
