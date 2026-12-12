@@ -58,6 +58,7 @@ export function AuditPage() {
 
   async function submit(event: FormEvent) {
     event.preventDefault();
+    if (!isLoaded) return;
     setError("");
     if (description.length < 50) {
       setError("Describe the process in at least 50 characters.");
@@ -118,7 +119,9 @@ export function AuditPage() {
     return () => window.clearInterval(id);
   }, [store.agentRunId, getToken]);
 
-  if (!isLoaded) return null;
+  if (!isLoaded && (store.currentStep !== 1 || limitReached)) {
+    return <main className="grid min-h-screen place-items-center" role="status">Connecting to your account…</main>;
+  }
 
   const content = (
     <>
@@ -141,27 +144,34 @@ export function AuditPage() {
         )}
 
         {!limitReached && store.currentStep === 1 && (
-          <motion.form initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} onSubmit={submit} className="rounded-lg border border-line bg-white p-6">
-            <h1 className="font-['DM_Sans'] text-3xl font-bold">Get your AI workflow audit</h1>
+          <motion.form initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} onSubmit={submit} className="audit-form rounded-2xl border border-line bg-white p-6 shadow-sm md:p-10">
+            <div className="eyebrow mb-3">Workflow audit · Step 1 of 4</div>
+            <h1 className="text-3xl font-bold tracking-tight">Get your AI workflow audit</h1>
             <p className="mt-2 text-slate-600">Describe one repetitive process. We will estimate what can be automated and how.</p>
             <div className="mt-6 grid gap-4 md:grid-cols-2">
               <input className="rounded-md border border-line px-3 py-2" placeholder="Business name" value={businessName} onChange={(e) => setBusinessName(e.target.value)} />
               <input className="rounded-md border border-line px-3 py-2" placeholder="Work email" value={email} onChange={(e) => setEmail(e.target.value)} />
-              <select className="rounded-md border border-line px-3 py-2" value={industry} onChange={(e) => setIndustry(e.target.value)}>{industries.map((x) => <option key={x}>{x}</option>)}</select>
-              <select className="rounded-md border border-line px-3 py-2" value={teamSize} onChange={(e) => setTeamSize(e.target.value)}>{teamSizes.map((x) => <option key={x}>{x}</option>)}</select>
+              <select className="rounded-md border border-line px-3 py-2" aria-label="Industry" value={industry} onChange={(e) => setIndustry(e.target.value)}>{industries.map((x) => <option key={x}>{x}</option>)}</select>
+              <select className="rounded-md border border-line px-3 py-2" aria-label="Team size" value={teamSize} onChange={(e) => setTeamSize(e.target.value)}>{teamSizes.map((x) => <option key={x}>{x}</option>)}</select>
             </div>
-            <textarea className="mt-4 min-h-44 w-full rounded-md border border-line px-3 py-3" value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Example: Our sales team checks IndiaMART every morning, copies leads to Excel, then sends WhatsApp messages one by one..." />
+            <textarea aria-label="Workflow description" maxLength={8000} className="mt-4 min-h-44 w-full rounded-md border border-line px-3 py-3" value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Example: Our sales team checks IndiaMART every morning, copies leads to Excel, then sends WhatsApp messages one by one..." />
             <div className="mt-2 flex justify-between text-sm text-slate-500"><span>{description.length}/8000 characters</span><span>Minimum 50</span></div>
             <label className="mt-4 flex cursor-pointer items-center gap-3 rounded-md border border-dashed border-line p-4 text-sm text-slate-600">
               <Upload size={18} /> {file ? file.name : "Upload PDF, Word, or Excel context under 10MB"}
               <input type="file" className="hidden" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
             </label>
             {error && <p className="mt-4 text-sm font-semibold text-red-600">{error}</p>}
-            <Button className="mt-6" disabled={store.loadingAudit}>Analyze my process <ArrowRight size={16} /></Button>
+            {!isLoaded && (
+              <p role="status" className="mt-5 text-sm text-slate-600">
+                Connecting to your session. You can fill in the form while you wait.
+                If this continues, <a className="underline" href="mailto:piyush.tamoli@innoalaxy.in">contact us</a>.
+              </p>
+            )}
+            <Button className="mt-6" disabled={!isLoaded || store.loadingAudit}>Analyze my process <ArrowRight size={16} /></Button>
           </motion.form>
         )}
         {store.currentStep === 2 && (
-          <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="rounded-lg border border-line bg-white p-6">
+          <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="audit-form rounded-2xl border border-line bg-white p-6 shadow-sm md:p-10">
             {store.loadingAudit || !store.auditResult ? (
               <DeepResearchTree />
             ) : (
@@ -336,7 +346,7 @@ export function AuditPage() {
   }
 
   return (
-    <main className="min-h-screen bg-slate-50 text-ink">
+    <main className="min-h-screen bg-[#fcfbf7] pt-20 text-ink font-[Manrope]">
       {content}
     </main>
   );
