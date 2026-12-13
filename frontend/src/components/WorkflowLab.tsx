@@ -216,7 +216,14 @@ function Scenario({ item }: { item: (typeof workflows)[number] }) {
   );
 }
 
-const resources = [
+export type Resource = [
+  string,
+  "API" | "Tool" | "Plugin",
+  string,
+  string,
+  string,
+];
+const resources: Resource[] = [
   [
     "Google Sheets",
     "API",
@@ -281,18 +288,30 @@ const resources = [
     "https://www.make.com/en/pricing",
   ],
 ];
-export function Toolkit() {
+export function Toolkit({ extra }: { extra?: Resource[] }) {
   const [filter, setFilter] = useState("All");
   const [query, setQuery] = useState("");
-  const matches = resources.filter(
+  const matches = (extra ? resources.concat(extra) : resources).filter(
     (r) =>
       (filter === "All" || filter === r[1]) &&
       r.join(" ").toLowerCase().includes(query.trim().toLowerCase()),
   );
   return (
-    <section id="tools" className="wrap block-section lab">
-      <div className="eyebrow">Free & free-tier directory</div>
-      <h2>Start with tools you can try.</h2>
+    <section id="tools" className={extra ? "lab" : "wrap block-section lab"}>
+      {extra ? (
+        <>
+          <h1>Toolbox</h1>
+          <p className="st-lede">
+            Find a free tool, plugin or API to test a workflow. Check hosting
+            costs and usage limits before using it with customers.
+          </p>
+        </>
+      ) : (
+        <>
+          <div className="eyebrow">Free & free-tier directory</div>
+          <h2>Start with tools you can try.</h2>
+        </>
+      )}
       <div className="choices">
         {["All", "Tool", "Plugin", "API"].map((tag) => (
           <button
@@ -314,6 +333,11 @@ export function Toolkit() {
           />
         </label>
       </div>
+      {extra && (
+        <p className="st-note" role="status">
+          {matches.length} matching resources
+        </p>
+      )}
       <div className="directory">
         {matches.map(([name, type, desc, cost, url]) => {
           const Icon =

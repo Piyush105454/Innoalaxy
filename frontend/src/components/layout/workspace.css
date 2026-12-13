@@ -1,0 +1,164 @@
+.ws {
+  min-height: 100vh;
+  background: #f9f9f7;
+  color: #201f1c;
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  font-family: Manrope, system-ui, sans-serif;
+  letter-spacing: -0.018em;
+}
+.ws-rail {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  height: 100dvh;
+  border-right: 1px solid #eae9e4;
+  padding: 0 16px;
+  overflow: auto;
+}
+.ws-logo,
+.ws-bar,
+.ws-rail nav a,
+.ws-bottom a,
+.ws-account,
+.ws-new,
+.ws-mobile {
+  display: flex;
+  align-items: center;
+}
+.ws-logo {
+  justify-content: space-between;
+  padding: 22px 10px;
+}
+.ws-logo .brand {
+  font-size: 23px;
+}
+.ws-logo img {
+  width: 35px;
+}
+.ws-rail nav > div {
+  margin-top: 19px;
+  margin-bottom: 33px;
+}
+.ws-rail nav span {
+  display: block;
+  color: #86847d;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 800;
+  margin: 0 14px 11px;
+}
+.ws-rail nav a,
+.ws-bottom a {
+  padding: 12px 14px;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #595a55;
+  line-height: 1.4;
+  border-radius: 10px;
+  margin-top: 4px;
+}
+.ws-rail nav a:hover,
+.ws-bottom a:hover {
+  background: #f7f7f4;
+}
+.ws-rail nav .current {
+  background: #fff0e7;
+  color: #b63608;
+  font-weight: 800;
+}
+.ws-bottom {
+  margin-top: auto;
+  padding-bottom: 18px;
+}
+.ws-account {
+  gap: 15px;
+  padding: 18px 12px 0;
+  border-top: 1px solid #eeeae6;
+  margin-top: 15px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.ws-account span {
+  color: #73736a;
+  font-size: 12px;
+}
+.ws-bar {
+  height: 74px;
+  padding: 0 clamp(20px, 4vw, 72px);
+  font-size: 14px;
+  border-bottom: 1px solid #e9e9e5;
+  gap: 14px;
+  background: white;
+}
+.ws-root {
+  color: #777771;
+}
+.ws-divide {
+  color: #bcbab3;
+}
+.ws-new {
+  background: #23221e;
+  color: white;
+  border-radius: 10px;
+  padding: 10px 16px;
+  gap: 7px;
+  font-weight: 700;
+  margin-left: auto;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.ws-mobile,
+.ws-overlay {
+  display: none;
+}
+@media (max-width: 950px) {
+  .ws {
+    display: block;
+  }
+  .ws-rail {
+    display: none;
+    width: 250px;
+  }
+  .ws-mobile {
+    display: flex;
+    min-height: 38px;
+  }
+  .ws-rail.is-open {
+    display: flex;
+    position: fixed;
+    left: 0;
+    z-index: 61;
+  }
+  .ws-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: #29231970;
+    z-index: 60;
+    width: 100%;
+  }
+  .ws-bar {
+    height: 62px;
+    gap: 10px;
+  }
+}
+@media (max-width: 560px) {
+  .ws-root,
+  .ws-divide {
+    display: none;
+  }
+  .ws-new {
+    padding: 9px 11px;
+    font-size: 12px;
+    gap: 4px;
+  }
+  .ws-bar {
+    padding: 0 14px;
+    font-size: 13px;
+  }
+}

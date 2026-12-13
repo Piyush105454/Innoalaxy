@@ -90,9 +90,9 @@ export function Home() {
               </p>
               <div className="buttons">
                 <AuditLink />
-                <a href="#solutions" className="cta secondary">
+                <a href="/studio" className="cta secondary">
                   <SlidersHorizontal size={19} />
-                  Try an example
+                  Explore agents
                 </a>
               </div>
               <small>

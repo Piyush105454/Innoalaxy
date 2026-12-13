@@ -5,6 +5,7 @@ from fastapi import APIRouter, BackgroundTasks, Depends, File, Form, HTTPExcepti
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
+from app.models.db_models import Submission
 from app.models.schemas import APIResponse, AuditResult, SubmissionRequest
 from app.services.audit_service import AuditService
 from app.services.whatsapp_service import WhatsAppService
@@ -62,6 +63,21 @@ def get_user_history(db: Session = Depends(get_db), user_id: str | None = Depend
         raise HTTPException(status_code=401, detail="Not authenticated")
     summaries = AuditService(db).list_user_submissions(user_id)
     return APIResponse(data=summaries)
+
+
+@router.get("/history/{submission_id}")
+def read_history_item(
+    submission_id: UUID,
+    db: Session = Depends(get_db),
+    user_id: str | None = Depends(get_current_user),
+):
+    if not user_id:
+        raise HTTPException(401, "Not authenticated")
+    row = db.get(Submission, submission_id)
+    if not row or row.user_id != user_id:
+        raise HTTPException(404, "Audit not found")
+    item = AuditService(db).get_submission(submission_id)
+    return APIResponse(data=item.model_dump(include={"business_name", "audit_result", "agent_runs"}))
 
 
 @router.get("/{submission_id}", response_model=APIResponse[AuditResult])

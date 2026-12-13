@@ -49,3 +49,11 @@ create index if not exists idx_submissions_status_created on submissions(status,
 create index if not exists idx_audit_submission on audit_results(submission_id);
 create index if not exists idx_agent_runs_submission on agent_runs(submission_id);
 
+
+-- Public catalog metadata, one row per upstream feed.
+CREATE TABLE IF NOT EXISTS catalog_snapshots (
+    source VARCHAR(16) PRIMARY KEY,
+    checked VARCHAR(10) NOT NULL,
+    retry_at INTEGER NOT NULL,
+    items JSONB NOT NULL
+);

@@ -1,3 +1,4 @@
+import { Link, useLocation } from "react-router-dom";
 import { FormEvent, useEffect, useState, useMemo, useRef } from "react";
 import { useAuth, SignInButton } from "@clerk/clerk-react";
 import { motion } from "framer-motion";
@@ -23,7 +24,8 @@ export function AuditPage() {
   const [businessName, setBusinessName] = useState(() => localStorage.getItem("audit_business_name") || "");
   const [industry, setIndustry] = useState(industries[0]);
   const [teamSize, setTeamSize] = useState(teamSizes[1]);
-  const [description, setDescription] = useState("");
+  const {state} = useLocation();
+  const [description, setDescription] = useState<string>(() => typeof state?.brief === "string" ? state.brief : "");
   const [email, setEmail] = useState("");
   const [file, setFile] = useState<File | null>(null);
   const [error, setError] = useState("");
@@ -188,6 +190,7 @@ export function AuditPage() {
                 <div className="mt-6 h-3 rounded-full bg-slate-100"><div className="h-3 rounded-full bg-primary" style={{ width: `${store.auditResult.automation_score}%` }} /></div>
                 <div className="mt-6 space-y-3">{store.auditResult.pain_points.map((p) => <div key={p.title} className="rounded-md border border-line p-4"><div className="flex justify-between gap-3"><h3 className="font-semibold">{p.title}</h3><span className="text-sm font-semibold text-primary">{p.priority}</span></div><p className="mt-2 text-sm text-slate-600">{p.description}</p><p className="mt-2 text-sm text-slate-500">{p.time_wasted_hours} hrs/week · {p.automation_type}</p></div>)}</div>
                 <div className="mt-6 flex flex-wrap gap-3">
+                  <Link className="inline-flex items-center text-sm text-primary font-bold" to="/studio">Test an agent workflow →</Link>
                   <Button variant="outline" onClick={() => store.setStep(1)}>Back</Button>
                   <Button onClick={() => store.setStep(3)}>See your blueprint <ArrowRight size={16} /></Button>
                 </div>
