@@ -50,7 +50,7 @@ class GeminiService:
             self.model = genai.GenerativeModel(self.settings.gemini_model)
             logger.info("Gemini fallback ready")
 
-    async def _generate_json_async(self, prompt: str) -> dict[str, Any]:
+    async def generate_json(self, prompt: str) -> dict[str, Any]:
         """Call Groq (async) and parse output as JSON. Fallback to Gemini async."""
         raw = None
         last_exc = None
@@ -88,8 +88,8 @@ class GeminiService:
 
         try:
             return json.loads(raw, strict=False)
-        except json.JSONDecodeError as exc:
-            logger.error("Model returned invalid JSON: %s\nRaw: %.300s", exc, raw)
+        except json.JSONDecodeError:
+            logger.error("Model returned invalid JSON")
             raise
 
     async def run_company_intelligence_layer(self, business_name: str, industry: str, process_description: str, team_size: str) -> dict[str, Any]:
@@ -161,7 +161,7 @@ Return ONLY a valid JSON object matching this schema:
 }}
 """
         try:
-            raw_data = await self._generate_json_async(prompt)
+            raw_data = await self.generate_json(prompt)
             keys = ["company_scale", "detected_industry", "tech_maturity", "strategic_pain_points", "recommended_tools", "score_breakdown"]
             if all(k in raw_data for k in keys):
                 logger.info("Company Intelligence Layer successfully parsed data: scale=%s, industry=%s", raw_data["company_scale"], raw_data["detected_industry"])
@@ -330,7 +330,7 @@ Return ONLY a valid JSON object matching this schema:
 
         try:
             # 3. Base Audit
-            data = await self._generate_json_async(prompt)
+            data = await self.generate_json(prompt)
             result = AuditResult.model_validate(data)
             logger.info("Audit complete — score=%d", result.automation_score)
             
@@ -375,7 +375,7 @@ Return ONLY a valid JSON object matching this schema:
 
     async def generate_blueprint(self, audit_result: AuditResult) -> BlueprintResult:
         payload = audit_result.model_dump_json(exclude={"blueprint", "submission_id"})
-        data = await self._generate_json_async(build_blueprint_prompt(payload))
+        data = await self.generate_json(build_blueprint_prompt(payload))
         return BlueprintResult.model_validate(data)
 
     async def validate_and_optimize_blueprint(self, submission_data: dict[str, Any], blueprint: BlueprintResult, audit_hours: float) -> BlueprintResult:
@@ -406,7 +406,7 @@ INSTRUCTIONS:
 6. Output ONLY the updated blueprint in exactly the same JSON format. No markdown blocks, just pure JSON matching the original schema structure.
 """
         try:
-            data = await self._generate_json_async(prompt)
+            data = await self.generate_json(prompt)
             optimized_bp = BlueprintResult.model_validate(data)
             if optimized_bp.hours_saved_weekly > audit_hours:
                 optimized_bp.hours_saved_weekly = round(audit_hours * 0.85, 1)

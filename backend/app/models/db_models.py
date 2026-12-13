@@ -95,3 +95,12 @@ class Contact(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
     submission: Mapped[Submission] = relationship(back_populates="contacts")
+
+
+class CatalogSnapshot(Base):
+    __tablename__ = "catalog_snapshots"
+
+    source: Mapped[str] = mapped_column(String(16), primary_key=True)
+    checked: Mapped[str] = mapped_column(String(10))
+    retry_at: Mapped[int] = mapped_column(Integer)
+    items: Mapped[list[dict]] = mapped_column(JSON_FIELD)

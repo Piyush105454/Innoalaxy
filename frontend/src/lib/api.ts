@@ -3,7 +3,7 @@ import type { AgentStatus, AuditResult, SubmissionDetail, SubmissionSummary } fr
 const API_BASE = import.meta.env.VITE_API_BASE_URL ?? (import.meta.env.DEV ? "http://localhost:8000" : "https://innoalaxy-1lbq.vercel.app");
 const ADMIN_KEY = import.meta.env.VITE_ADMIN_KEY ?? "change-me";
 
-async function request<T>(path: string, options: RequestInit = {}, timeoutMs = 25000, token?: string): Promise<T> {
+export async function request<T>(path: string, options: RequestInit = {}, timeoutMs = 25000, token?: string): Promise<T> {
   const controller = new AbortController();
   const id = window.setTimeout(() => controller.abort(new Error("The AI is taking longer than expected to respond. Please try again.")), timeoutMs);
   
@@ -35,6 +35,12 @@ export function getAuditResult(submissionId: string, token?: string): Promise<Au
 
 export function listUserSubmissions(token: string): Promise<SubmissionSummary[]> {
   return request<SubmissionSummary[]>("/audit/history", {}, 25000, token);
+}
+
+export function readUserAudit(id: string, token: string) {
+  return request<Pick<SubmissionDetail, "business_name" | "audit_result" | "agent_runs">>(
+    `/audit/history/${encodeURIComponent(id)}`, {}, 25000, token
+  );
 }
 
 export function runAgentDemo(submissionId: string, token?: string): Promise<{ run_id: string }> {
@@ -74,4 +80,18 @@ export function deleteSubmission(id: string): Promise<void> {
     method: "DELETE",
     headers: { "X-Admin-Key": ADMIN_KEY }
   });
+}
+
+export interface Hypothesis {
+  need: string;
+  evidence: number[];
+  question: string;
+  experiment: string;
+}
+
+export function researchNotes(notes: string, token: string) {
+  return request<Hypothesis>("/research/interviews", {
+    method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({notes})
+  }, 45000, token);
 }

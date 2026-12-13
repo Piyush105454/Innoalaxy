@@ -31,10 +31,10 @@ export function Navbar() {
       <div className="wrap">
         <Brand />
         <nav id="navigation" className={open ? "expanded" : ""}>
+          <Link to="/studio" className="text-primary font-bold" onClick={() => setOpen(false)}>Agent library</Link>
           {Object.entries({
             solutions: "Examples",
             tools: "Free tools",
-            how: "How it works",
             "past-work": "Our work",
             contact: "Contact",
           }).map(([id, name]) => (

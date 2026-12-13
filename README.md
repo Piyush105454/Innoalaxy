@@ -83,3 +83,7 @@ Production path:
 - Use Gemini or Vertex AI as the model backend.
 - Use WhatsApp Business/Twilio only after approved templates and customer opt-in.
 - Add Vertex AI multimodal memory later for files, images, audio, and video-heavy workflows.
+
+## Automation studio
+
+Open `/studio` to explore the workflow library, customer research, platform setup guides, tool directory, model comparison and pilot planner with a lead response report. See the [studio guide](docs/automation-studio.md) for setup, daily refresh, tests and the proposed revenue experiment.

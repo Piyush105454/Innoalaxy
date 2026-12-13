@@ -4,7 +4,7 @@ import time
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.routes import agent, audit, health, submissions, webhook
+from app.api.routes import agent, audit, catalog, health, research, submissions, webhook
 from app.core.config import get_settings
 from app.core.database import create_all
 
@@ -44,6 +44,8 @@ def startup() -> None:
 
 
 app.include_router(health.router)
+app.include_router(catalog.router)
+app.include_router(research.router)
 app.include_router(audit.router)
 app.include_router(agent.router)
 app.include_router(submissions.router)

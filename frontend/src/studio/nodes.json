@@ -1,0 +1,235 @@
+{
+  "checked": "2026-12-13",
+  "items": [
+    {
+      "id": "Airtable",
+      "trigger": false,
+      "path": "nodes/Airtable/Airtable.node.ts"
+    },
+    {
+      "id": "AirtableTrigger",
+      "trigger": true,
+      "path": "nodes/Airtable/AirtableTrigger.node.ts"
+    },
+    {
+      "id": "Asana",
+      "trigger": false,
+      "path": "nodes/Asana/Asana.node.ts"
+    },
+    {
+      "id": "AsanaTrigger",
+      "trigger": true,
+      "path": "nodes/Asana/AsanaTrigger.node.ts"
+    },
+    {
+      "id": "Freshdesk",
+      "trigger": false,
+      "path": "nodes/Freshdesk/Freshdesk.node.ts"
+    },
+    {
+      "id": "Github",
+      "trigger": false,
+      "path": "nodes/Github/Github.node.ts"
+    },
+    {
+      "id": "GithubTrigger",
+      "trigger": true,
+      "path": "nodes/Github/GithubTrigger.node.ts"
+    },
+    {
+      "id": "Gmail",
+      "trigger": false,
+      "path": "nodes/Google/Gmail/Gmail.node.ts"
+    },
+    {
+      "id": "GmailTrigger",
+      "trigger": true,
+      "path": "nodes/Google/Gmail/GmailTrigger.node.ts"
+    },
+    {
+      "id": "GoogleCalendar",
+      "trigger": false,
+      "path": "nodes/Google/Calendar/GoogleCalendar.node.ts"
+    },
+    {
+      "id": "GoogleCalendarTrigger",
+      "trigger": true,
+      "path": "nodes/Google/Calendar/GoogleCalendarTrigger.node.ts"
+    },
+    {
+      "id": "GoogleDocs",
+      "trigger": false,
+      "path": "nodes/Google/Docs/GoogleDocs.node.ts"
+    },
+    {
+      "id": "GoogleDrive",
+      "trigger": false,
+      "path": "nodes/Google/Drive/GoogleDrive.node.ts"
+    },
+    {
+      "id": "GoogleDriveTrigger",
+      "trigger": true,
+      "path": "nodes/Google/Drive/GoogleDriveTrigger.node.ts"
+    },
+    {
+      "id": "GoogleSheets",
+      "trigger": false,
+      "path": "nodes/Google/Sheet/GoogleSheets.node.ts"
+    },
+    {
+      "id": "GoogleSheetsTrigger",
+      "trigger": true,
+      "path": "nodes/Google/Sheet/GoogleSheetsTrigger.node.ts"
+    },
+    {
+      "id": "Hubspot",
+      "trigger": false,
+      "path": "nodes/Hubspot/Hubspot.node.ts"
+    },
+    {
+      "id": "HubspotTrigger",
+      "trigger": true,
+      "path": "nodes/Hubspot/HubspotTrigger.node.ts"
+    },
+    {
+      "id": "Jira",
+      "trigger": false,
+      "path": "nodes/Jira/Jira.node.ts"
+    },
+    {
+      "id": "JiraTrigger",
+      "trigger": true,
+      "path": "nodes/Jira/JiraTrigger.node.ts"
+    },
+    {
+      "id": "MicrosoftExcel",
+      "trigger": false,
+      "path": "nodes/Microsoft/Excel/MicrosoftExcel.node.ts"
+    },
+    {
+      "id": "MicrosoftTeams",
+      "trigger": false,
+      "path": "nodes/Microsoft/Teams/MicrosoftTeams.node.ts"
+    },
+    {
+      "id": "MicrosoftTeamsTrigger",
+      "trigger": true,
+      "path": "nodes/Microsoft/Teams/MicrosoftTeamsTrigger.node.ts"
+    },
+    {
+      "id": "Notion",
+      "trigger": false,
+      "path": "nodes/Notion/Notion.node.ts"
+    },
+    {
+      "id": "NotionTrigger",
+      "trigger": true,
+      "path": "nodes/Notion/NotionTrigger.node.ts"
+    },
+    {
+      "id": "QuickBooks",
+      "trigger": false,
+      "path": "nodes/QuickBooks/QuickBooks.node.ts"
+    },
+    {
+      "id": "Salesforce",
+      "trigger": false,
+      "path": "nodes/Salesforce/Salesforce.node.ts"
+    },
+    {
+      "id": "SalesforceTrigger",
+      "trigger": true,
+      "path": "nodes/Salesforce/SalesforceTrigger.node.ts"
+    },
+    {
+      "id": "Shopify",
+      "trigger": false,
+      "path": "nodes/Shopify/Shopify.node.ts"
+    },
+    {
+      "id": "ShopifyTrigger",
+      "trigger": true,
+      "path": "nodes/Shopify/ShopifyTrigger.node.ts"
+    },
+    {
+      "id": "Slack",
+      "trigger": false,
+      "path": "nodes/Slack/Slack.node.ts"
+    },
+    {
+      "id": "SlackTrigger",
+      "trigger": true,
+      "path": "nodes/Slack/SlackTrigger.node.ts"
+    },
+    {
+      "id": "Telegram",
+      "trigger": false,
+      "path": "nodes/Telegram/Telegram.node.ts"
+    },
+    {
+      "id": "TelegramTrigger",
+      "trigger": true,
+      "path": "nodes/Telegram/TelegramTrigger.node.ts"
+    },
+    {
+      "id": "Trello",
+      "trigger": false,
+      "path": "nodes/Trello/Trello.node.ts"
+    },
+    {
+      "id": "TrelloTrigger",
+      "trigger": true,
+      "path": "nodes/Trello/TrelloTrigger.node.ts"
+    },
+    {
+      "id": "Twilio",
+      "trigger": false,
+      "path": "nodes/Twilio/Twilio.node.ts"
+    },
+    {
+      "id": "TwilioTrigger",
+      "trigger": true,
+      "path": "nodes/Twilio/TwilioTrigger.node.ts"
+    },
+    {
+      "id": "WhatsApp",
+      "trigger": false,
+      "path": "nodes/WhatsApp/WhatsApp.node.ts"
+    },
+    {
+      "id": "WhatsAppTrigger",
+      "trigger": true,
+      "path": "nodes/WhatsApp/WhatsAppTrigger.node.ts"
+    },
+    {
+      "id": "WooCommerce",
+      "trigger": false,
+      "path": "nodes/WooCommerce/WooCommerce.node.ts"
+    },
+    {
+      "id": "WooCommerceTrigger",
+      "trigger": true,
+      "path": "nodes/WooCommerce/WooCommerceTrigger.node.ts"
+    },
+    {
+      "id": "Xero",
+      "trigger": false,
+      "path": "nodes/Xero/Xero.node.ts"
+    },
+    {
+      "id": "Zendesk",
+      "trigger": false,
+      "path": "nodes/Zendesk/Zendesk.node.ts"
+    },
+    {
+      "id": "ZendeskTrigger",
+      "trigger": true,
+      "path": "nodes/Zendesk/ZendeskTrigger.node.ts"
+    },
+    {
+      "id": "ZohoCrm",
+      "trigger": false,
+      "path": "nodes/Zoho/ZohoCrm.node.ts"
+    }
+  ]
+}
